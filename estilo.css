@@ -1,4 +1,6 @@
-/* Zeca: estilo do site (versão clara). HTML, CSS e JS puros, sem dependência além da fonte Inter. */
+/* Zeca: estilo do site (versão clara). HTML, CSS e JS puros. A fonte Inter fica em assets/fontes (licença SIL OFL 1.1). */
+
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fontes/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
   --titulo:#0f172a; --texto:#475569; --texto2:#64748b; --apagado:#94a3b8;
@@ -107,54 +109,63 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .lide{font-size:17px;line-height:1.7;color:#e2e8f0;margin-top:22px;max-width:480px;text-wrap:pretty}
 .acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 
-.hmapa{--x1:43%;--y1:38%;--y2:42%;position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(2,6,23,.45),0 4px 14px rgba(2,6,23,.3);background:#1c2b22}
+/* mapa da chamada: quatro paradas, uma área por vez. Ponto = (x/1200, (y - 180)/750) do desenho. */
+.hmapa{--x1:50%;--y1:12%;--x2:75%;--y2:56%;--x3:50.8%;--y3:46%;--x4:29.8%;--y4:14.7%;position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(2,6,23,.45),0 4px 14px rgba(2,6,23,.3);background:#1c2b22}
 .hmapa-cena{position:absolute;left:0;right:0;top:-24%;aspect-ratio:1200/945}
 .hmapa-cena img,.hmapa-cena svg{position:absolute;inset:0;width:100%;height:100%}
 .hmapa-cena img{object-fit:cover;filter:brightness(.93)}
 .hm-viz path{fill:none;stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.v-car path{stroke:rgba(134,239,172,.9)}
-.v-sigef path{stroke:rgba(125,211,252,.9)}
-.hm-l{fill:none;stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.v-car path{stroke:rgba(134,239,172,.8)}
+.v-sigef path{stroke:rgba(125,211,252,.8)}
+.hm-l{fill:none;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.8}
 .l-car{stroke:#4ade80}
 .l-sigef{stroke:#38bdf8}
-.l-gleba{stroke:#fb923c;stroke-dasharray:6 5;stroke-width:1.8}
-.hm-prodes{fill:rgba(239,68,68,.42);stroke:#f87171;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.l-gleba{stroke:#fb923c;stroke-dasharray:6 5;stroke-width:1.6}
+.hm-prodes{fill:rgba(239,68,68,.2);stroke:#f87171;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .hm-fill{opacity:0;stroke-width:3.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.f-car{fill:rgba(74,222,128,.3);stroke:#f0fdf4}
-.f-sigef{fill:rgba(56,189,248,.3);stroke:#f0f9ff}
+.f-car{fill:rgba(74,222,128,.38);stroke:#f0fdf4}
+.f-viz{fill:rgba(163,230,53,.34);stroke:#f7fee7}
+.f-sigef{fill:rgba(56,189,248,.34);stroke:#f0f9ff}
+.f-prodes{fill:rgba(239,68,68,.5);stroke:#fff1f2}
 .hmapa figcaption{position:absolute;left:10px;bottom:8px;font-size:12px;line-height:1.25;color:#fff;background:rgba(2,6,23,.62);padding:4px 9px;border-radius:6px}
-.hm-cartao{position:absolute;width:min(250px,64%);background:#fff;color:var(--titulo);border-radius:10px;padding:12px 14px;box-shadow:0 12px 30px rgba(2,6,23,.35);font-size:12px;line-height:1.35;opacity:0;transform:translateY(6px) scale(.98);transform-origin:50% 0}
-.hm-cartao.c1{right:3.5%;top:6%}
-.hm-cartao.c2{left:3.5%;top:6%}
+.hm-cartao{position:absolute;width:min(200px,40%);background:#fff;color:var(--titulo);border-radius:10px;padding:12px 14px;box-shadow:0 12px 30px rgba(2,6,23,.35);font-size:12px;line-height:1.35;opacity:0;transform:translateY(6px) scale(.98);transform-origin:50% 0}
+.hm-cartao.c1{left:3%;bottom:13%}
+.hm-cartao.c2{right:3%;top:5%}
+.hm-cartao.c3{right:3%;bottom:13%}
+.hm-cartao.c4{left:3%;top:33%}
 .hm-selo{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-bottom:7px}
 .s-car{color:#166534;background:var(--verde-100)}
 .s-sigef{color:#075985;background:#e0f2fe}
+.s-viz{background:#ecfccb;color:#3f6212}
+.s-prodes{background:#fee2e2;color:#b91c1c}
 .hm-cartao>b{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-.hm-cartao dl div{display:flex;gap:5px;padding:2px 0}
+.hm-cartao dl div{display:flex;gap:5px;padding:2px 0;white-space:nowrap}
 .hm-cartao dt{color:var(--texto2)}
 .hm-cartao dd{font-weight:500}
+.hm-curto{display:none}
 .hm-cartao p{display:flex;gap:6px;margin-top:8px}
 .hm-cartao p span{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--borda);border-radius:7px;padding:4px 9px;font-weight:600;font-size:12px}
 .hm-cartao p svg{width:12px;height:12px;color:var(--texto2)}
-.hm-cursor{position:absolute;width:24px;height:24px;margin:-2px 0 0 -5px;left:92%;top:88%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.hm-cursor{position:absolute;width:24px;height:24px;margin:-2px 0 0 -5px;left:var(--x1);top:var(--y1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
 .hm-anel{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #fff;border-radius:50%;opacity:0;transform:scale(.2)}
 .a1{left:var(--x1);top:var(--y1)}
-.a2{left:60%;top:var(--y2)}
+.a2{left:var(--x2);top:var(--y2)}
+.a3{left:var(--x3);top:var(--y3)}
+.a4{left:var(--x4);top:var(--y4)}
 
-.hmapa .hm-cursor{animation:hm-cursor 13s cubic-bezier(.45,0,.2,1) infinite}
-.hmapa .a1{animation:hm-anel1 13s linear infinite}
-.hmapa .a2{animation:hm-anel2 13s linear infinite}
-.hmapa .f-car{animation:hm-on1 13s linear infinite}
-.hmapa .f-sigef{animation:hm-on2 13s linear infinite}
-.hmapa .c1{animation:hm-c1 13s ease infinite}
-.hmapa .c2{animation:hm-c2 13s ease infinite}
-@keyframes hm-cursor{0%{left:92%;top:88%}16%,45%{left:var(--x1);top:var(--y1)}60%,90%{left:60%;top:var(--y2)}100%{left:92%;top:88%}}
-@keyframes hm-anel1{0%,17%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(.2)}24%{opacity:0;transform:scale(1.4)}100%{opacity:0;transform:scale(.2)}}
-@keyframes hm-anel2{0%,61%{opacity:0;transform:scale(.2)}62%{opacity:1;transform:scale(.2)}68%{opacity:0;transform:scale(1.4)}100%{opacity:0;transform:scale(.2)}}
-@keyframes hm-on1{0%,18%{opacity:0}21%,45%{opacity:1}49%,100%{opacity:0}}
-@keyframes hm-on2{0%,62%{opacity:0}65%,91%{opacity:1}95%,100%{opacity:0}}
-@keyframes hm-c1{0%,20%{opacity:0;transform:translateY(6px) scale(.98)}23%,44%{opacity:1;transform:none}47%,100%{opacity:0;transform:translateY(6px) scale(.98)}}
-@keyframes hm-c2{0%,64%{opacity:0;transform:translateY(6px) scale(.98)}67%,90%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(6px) scale(.98)}}
+/* ciclo de 20 s: cada parada ocupa 5 s; as peças da 2ª, 3ª e 4ª usam o mesmo quadro com atraso negativo */
+.hmapa .hm-cursor{animation:hm-cx 20s cubic-bezier(.5,0,.2,1) infinite,hm-cy 20s cubic-bezier(.3,0,.35,1) infinite}
+.hmapa .hm-anel{animation:hm-anel 20s linear infinite}
+.hmapa .hm-fill{animation:hm-on 20s linear infinite}
+.hmapa .hm-cartao{animation:hm-ct 20s ease infinite}
+.hmapa .a2,.hmapa .f-viz,.hmapa .c2{animation-delay:-15s}
+.hmapa .a3,.hmapa .f-sigef,.hmapa .c3{animation-delay:-10s}
+.hmapa .a4,.hmapa .f-prodes,.hmapa .c4{animation-delay:-5s}
+@keyframes hm-cx{0%,18%{left:var(--x1)}25%,43%{left:var(--x2)}50%,68%{left:var(--x3)}75%,93%{left:var(--x4)}100%{left:var(--x1)}}
+@keyframes hm-cy{0%,18%{top:var(--y1)}25%,43%{top:var(--y2)}50%,68%{top:var(--y3)}75%,93%{top:var(--y4)}100%{top:var(--y1)}}
+@keyframes hm-anel{0%,1.2%{opacity:0;transform:scale(.2)}1.6%{opacity:1;transform:scale(.2)}5.5%{opacity:0;transform:scale(1.4)}100%{opacity:0;transform:scale(.2)}}
+@keyframes hm-on{0%,1.8%{opacity:0}3.5%,17.5%{opacity:1}20%,100%{opacity:0}}
+@keyframes hm-ct{0%,2.8%{opacity:0;transform:translateY(6px) scale(.98)}5%,17%{opacity:1;transform:none}19.5%,100%{opacity:0;transform:translateY(6px) scale(.98)}}
 
 /* ---------- 2. no WhatsApp ---------- */
 .whats{background:linear-gradient(180deg,var(--verde-50) 0%,#fff 100%);padding:44px 0 40px;border-bottom:1px solid var(--borda)}
@@ -382,6 +393,43 @@ html:not(.js) .painel+.painel{margin-top:26px;padding-top:26px;border-top:1px da
 .plano li svg{width:18px;height:18px;flex:none;color:var(--verde);border:1.5px solid var(--verde);border-radius:50%;padding:2.5px;margin-top:1px}
 .plano-pe{font-size:13px;color:var(--texto2);text-align:center;margin-top:12px}
 
+/* assinatura pelo site (formulário dentro do plano em destaque) */
+.assina{display:grid;gap:14px;margin:0 0 14px;padding-top:20px;border-top:1px solid var(--borda-leve);text-align:left;min-width:0}
+.assina>*{min-width:0}
+.assina-tit{font-size:16px;font-weight:700;color:var(--titulo);line-height:1.3}
+.assina-rot{display:block;font-size:13px;font-weight:600;color:var(--titulo);margin-bottom:6px;padding:0}
+.assina-campo{display:block;width:100%;min-height:48px;padding:11px 14px;font:inherit;font-size:16px;line-height:1.3;color:var(--titulo);background:#fff;border:1px solid #cbd5e1;border-radius:12px;-webkit-appearance:none;appearance:none}
+.assina-campo::placeholder{color:var(--apagado)}
+.assina-campo:focus{border-color:var(--verde);outline:3px solid var(--verde-100);outline-offset:0}
+.assina-campo[aria-invalid=true]{border-color:var(--vermelho)}
+.assina-meio{border:0;padding:0;margin:0;min-width:0}
+.assina-meio>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:901px){.assina-meio>div{grid-template-columns:1fr}}
+.assina-meio label{display:flex;align-items:flex-start;gap:8px;min-height:48px;padding:10px 10px;border:1px solid var(--borda);border-radius:12px;background:#fff;cursor:pointer}
+.assina-meio label:has(input:checked){border-color:var(--verde);background:var(--verde-50)}
+.assina-meio input,.assina-aceite input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--verde)}
+.assina-meio b{display:block;font-size:14px;font-weight:700;line-height:1.3;color:var(--titulo)}
+.assina-meio i{display:block;font-style:normal;font-size:14px;line-height:1.35;color:var(--texto2);margin-top:2px}
+.assina-resumo{display:grid;gap:8px;font-size:14px;line-height:1.5;color:var(--texto);background:var(--fundo2);border:1px solid var(--borda);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
+.assina-resumo b{color:var(--titulo);font-weight:700}
+.plano .assina-limites{display:block;flex:none;margin:0;padding:10px 12px 10px 28px;list-style:disc;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#713f12;font-weight:600}
+.plano .assina-limites li{display:list-item;font-size:14px;line-height:1.5;color:inherit}
+.plano .assina-limites li+li{margin-top:4px}
+.assina-aceite{display:flex;align-items:flex-start;gap:10px;min-height:44px;font-size:14px;line-height:1.45;color:var(--texto);cursor:pointer}
+.assina-aceite input{width:20px;height:20px}
+.assina-aceite a{color:var(--verde-esc);font-weight:600;text-underline-offset:3px}
+.assina .bt[disabled]{opacity:.75;cursor:progress;transform:none;box-shadow:none}
+.assina-msg{min-height:20px;font-size:14px;font-weight:600;line-height:1.45;text-align:center;color:var(--titulo)}
+.assina-msg:empty{min-height:0}
+.assina-msg.erro{color:#b91c1c}
+.assina-msg a{display:inline-block;color:var(--verde-esc);text-underline-offset:3px;padding:6px 0}
+.assina-isca{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* medidas que antes eram style="" (a CSP não aceita estilo inline) */
+.sprite{position:absolute}
+.h8{--h:8%}.h18{--h:18%}.h30{--h:30%}.h34{--h:34%}.h86{--h:86%}
+.v38{--v:38%}.v41{--v:41%}.v52{--v:52%}.v78{--v:78%}
+
 /* ---------- 8. perguntas ---------- */
 .sec-faq{padding-bottom:40px}
 .faq-mais{display:grid;gap:12px}
@@ -501,6 +549,7 @@ html:not(.js) .painel+.painel{margin-top:26px;padding-top:26px;border-top:1px da
 
 /* ---------- telas menores ---------- */
 @media (max-width:1100px){
+  .hm-cartao p,.so-g{display:none!important}
   .topo-links{gap:22px}
   .funcoes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rodape-grade{grid-template-columns:1fr 1fr;gap:36px 48px}
@@ -523,14 +572,15 @@ html:not(.js) .painel+.painel{margin-top:26px;padding-top:26px;border-top:1px da
   .lide{font-size:16px;line-height:1.7;margin:18px auto 0}
   .heroi .acoes{flex-direction:column;align-items:center}
   .hmapa{max-width:560px;width:100%;margin:0 auto}
-  .hmapa{aspect-ratio:4/3;--x1:36.5%;--y1:47.7%;--y2:51%}
+  .hmapa{aspect-ratio:4/3;--y1:26%;--y2:62.7%;--y3:54.3%;--y4:28.2%}
   .hmapa-cena{top:-4%}
-  .hm-cartao{padding:9px 10px 8px;font-size:12px;line-height:1.3;width:min(186px,52%);border-radius:9px}
-  .hm-cartao.c1{right:2.5%;top:4%}
-  .hm-cartao.c2{left:2.5%;top:4%}
+  .hm-cartao{padding:9px 10px 8px;font-size:12px;line-height:1.3;width:min(176px,50%);border-radius:9px}
+  .hm-cartao.c1{left:2.5%;right:auto;top:38%;bottom:auto}
+  .hm-cartao.c2{left:2.5%;right:auto;top:4%;bottom:auto}
+  .hm-cartao.c3{left:auto;right:2.5%;top:4%;bottom:auto}
+  .hm-cartao.c4{left:auto;right:2.5%;top:38%;bottom:auto}
   .hm-cartao>b{font-size:12.5px;margin-bottom:3px}
   .hm-cartao dl div{padding:1px 0;gap:4px}
-  .hm-cartao p,.so-g{display:none!important}
   .hm-selo{font-size:11px;padding:2px 7px;margin-bottom:5px}
   .hmapa figcaption{left:6px;bottom:6px;font-size:12px}
   .flutua.some{opacity:0;visibility:hidden}
@@ -603,13 +653,22 @@ html:not(.js) .painel+.painel{margin-top:26px;padding-top:26px;border-top:1px da
   .tambem ul{width:100%;gap:7px}
   .tambem li{font-size:13px;padding:5px 11px}
   .sub-cab{margin-top:56px}
+  .assina-resumo,.plano .assina-limites li{font-size:16px}
 }
 @media (max-width:400px){
   .grupo ul{gap:14px 16px}
   .grupo ul.uma-m{grid-template-columns:1fr}
   .grupo{padding:20px 20px}
   .plano{padding:32px 24px 28px}
+  .assina-meio>div{grid-template-columns:1fr}
   .bt-g{padding:14px 26px}
+}
+@media (max-width:374px){
+  .hm-cartao{font-size:11px;width:min(150px,52%)}
+  .hm-cartao.c1,.hm-cartao.c4{top:30%}
+  .hm-longo{display:none}
+  .hm-curto{display:inline}
+  .hmapa figcaption{font-size:11px}
 }
 @media (min-width:901px){
   .gaveta,.gaveta-fundo{display:none!important}
@@ -623,7 +682,6 @@ html:not(.js) .painel+.painel{margin-top:26px;padding-top:26px;border-top:1px da
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .hm-cursor{left:var(--x1);top:var(--y1)}
   .f-car{opacity:1}
   .hm-cartao.c1{opacity:1;transform:none}
   .js .m[data-anima] .tr{stroke-dashoffset:0}

@@ -194,4 +194,250 @@
       if (d.open) faq.forEach(function (o) { if (o !== d) o.open = false; });
     });
   });
+
+  /* assinatura pelo site: o navegador só pede o link; quem gera é o servidor da empresa.
+     Travas: endereço da função e prefixo do Mercado Pago fixos aqui; nada vem de query string,
+     hash, postMessage, cookie ou armazenamento local; só textContent; nenhuma chave Pix no site. */
+  if ($('#assinar-form')) (function () {
+    var FUNCAO = 'https://hadbqjgfqfokutltiqra.supabase.co/functions/v1/zeca-site/';
+    var MERCADO_PAGO = 'https://www.mercadopago.com.br/';
+    var TERMOS = '1.1';
+    var HOSTS = ['zecaagro.com.br', 'www.zecaagro.com.br', 'localhost', '127.0.0.1'];
+    var RE_NUMERO = /^(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[13-579]|8[1-9]|9[1-9])9[0-9]{8}$/;
+    var RE_BILHETE = /^[0-9]{10,16}\.[0-9a-f]{64}$/;
+    var RE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    var RE_SEGREDO = /^[0-9a-f]{64}$/;
+    var TXT = {
+      numero: 'Confira o número: DDD mais 9 dígitos, começando por 9.',
+      aceite: 'Marque a caixa de aceite dos Termos e da Privacidade.',
+      botao: 'Ir para o pagamento',
+      gerando: 'Gerando seu link...',
+      aguarde: 'Aguarde, estou gerando o link do Mercado Pago para ',
+      aguardeFim: '. O acesso vai para este número.',
+      abrindo: 'Abrindo o Mercado Pago...',
+      toque: 'Se não abrir, toque aqui',
+      whatsapp: 'Não deu para gerar o link por aqui agora. Conclua pelo WhatsApp, é rápido.',
+      limite: 'Muitos pedidos em pouco tempo. Conclua pelo WhatsApp ou tente mais tarde.',
+      outro: 'Não deu certo. Atualize a página e tente de novo.'
+    };
+    var ESPERA_MINIMA = 3500, BILHETE_VELHO = 90 * 60 * 1000, CONSULTAS = 20, PRAZO_REDE = 15000;
+    var PRAZO_CONSULTA = 6000, PRAZO_TOTAL = 45000;   /* a espera pelo link acaba por TEMPO, com a rede boa ou ruim */
+
+    var form = $('#assinar-form'), campo = $('#assinar-numero'), isca = $('#assinar-website');
+    var aceite = $('#assinar-aceite'), botao = $('#assinar-enviar'), msg = $('#assinar-msg'), whats = $('#assinar-whats');
+    if (!campo || !isca || !aceite || !botao || !msg) return;
+
+    /* o formulário só aparece no endereço certo e fora de moldura; senão fica só o WhatsApp */
+    var emMoldura = true;
+    try { emMoldura = window.top !== window.self; } catch (e) { emMoldura = true; }
+    if (emMoldura || typeof window.fetch !== 'function' || typeof window.URL !== 'function') return;
+    if (HOSTS.indexOf(location.hostname) < 0) return;
+
+    var bilhete = null, bilheteEm = 0, buscando = null, ocupado = false;
+
+    /* só os 11 dígitos (DDD + número). Aceita o 55 na frente (13 dígitos) e o 0 do DDD (12).
+       Texto que começa com "+" tem de ser +55 com os 13 dígitos completos: número cortado ou de outro país
+       devolve vazio. Nunca se aproveita um pedaço, porque o pedaço pode ser o número de outra pessoa. */
+    var digitos = function (v) {
+      var t = String(v || '').replace(/^\s+/, '');
+      var d = t.replace(/\D/g, '');
+      if (t.charAt(0) === '+') return d.length === 13 && d.indexOf('55') === 0 ? d.slice(2) : '';
+      if (d.length === 13 && d.indexOf('55') === 0) d = d.slice(2);
+      if (d.length === 12 && d.charAt(0) === '0') d = d.slice(1);
+      return d;
+    };
+    var formata = function (d) { return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7); };
+    var meioMarcado = function () {
+      var m = $('input[name=meio]:checked', form);
+      return m && m.value === 'pix' ? 'pix' : 'cartao';
+    };
+    var mostraResumo = function () {
+      var meio = meioMarcado();
+      $$('[data-meio]', form).forEach(function (p) { p.hidden = p.getAttribute('data-meio') !== meio; });
+    };
+    var diz = function (texto, erro) {
+      msg.textContent = texto;
+      msg.classList.toggle('erro', !!erro);
+    };
+    var destacaWhats = function (sim) {
+      if (!whats) return;
+      whats.classList.toggle('bt-verde', sim);
+      whats.classList.toggle('bt-branco', !sim);
+    };
+    var ocupa = function () {
+      ocupado = true;
+      botao.disabled = true;
+      botao.textContent = TXT.gerando;
+      form.setAttribute('aria-busy', 'true');
+    };
+    var libera = function () {
+      ocupado = false;
+      botao.disabled = false;
+      botao.textContent = TXT.botao;
+      form.removeAttribute('aria-busy');
+    };
+    var falha = function (texto) { libera(); diz(texto, true); destacaWhats(true); };
+    var dorme = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms > 0 ? ms : 0); }); };
+
+    /* uma chamada à função; devolve {status, corpo}. Rede fora ou resposta estranha = status 0 */
+    var chama = function (rota, corpo, prazo) {
+      var op = { method: corpo ? 'POST' : 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'error' };
+      if (corpo) { op.headers = { 'Content-Type': 'application/json' }; op.body = JSON.stringify(corpo); }
+      var relogio = null;
+      if (typeof window.AbortController === 'function') {
+        var corta = new AbortController();
+        op.signal = corta.signal;
+        relogio = setTimeout(function () { corta.abort(); }, prazo || PRAZO_REDE);
+      }
+      return fetch(FUNCAO + rota, op).then(function (r) {
+        return r.json().then(function (j) { return { status: r.status, corpo: j && typeof j === 'object' ? j : {} }; },
+                             function () { return { status: r.status, corpo: {} }; });
+      }, function () { return { status: 0, corpo: {} }; }).then(function (r) {
+        if (relogio) clearTimeout(relogio);
+        return r;
+      });
+    };
+
+    var pedeBilhete = function () {
+      if (buscando) return buscando;
+      buscando = chama('bilhete', null).then(function (r) {
+        buscando = null;
+        if (r.status === 200 && r.corpo.ok === true && typeof r.corpo.bilhete === 'string' && RE_BILHETE.test(r.corpo.bilhete)) {
+          bilhete = r.corpo.bilhete;
+          bilheteEm = Date.now();
+        }
+        return r.status;
+      });
+      return buscando;
+    };
+    var garanteBilhete = function () {
+      if (bilhete && Date.now() - bilheteEm < BILHETE_VELHO) return Promise.resolve(200);
+      bilhete = null;
+      return pedeBilhete();
+    };
+
+    /* o destino do pagamento só pode ser o Mercado Pago */
+    var linkBom = function (link) {
+      if (typeof link !== 'string' || link.length > 600 || link.indexOf(MERCADO_PAGO) !== 0) return false;
+      if (/[\s\\\u0000-\u001f\u007f]/.test(link)) return false;
+      try {
+        var u = new URL(link);
+        return u.protocol === 'https:' && u.hostname === 'www.mercadopago.com.br' && u.username === '' && u.password === '' && u.port === '';
+      } catch (e) { return false; }
+    };
+    var abre = function (link) {
+      diz(TXT.abrindo + ' ', false);
+      var a = document.createElement('a');
+      a.href = link;
+      a.rel = 'noopener';
+      a.textContent = TXT.toque;
+      msg.appendChild(a);
+      botao.textContent = TXT.botao;
+      form.removeAttribute('aria-busy');
+      setTimeout(function () { ocupado = false; botao.disabled = false; }, 8000);   /* se a página do Mercado Pago não abrir */
+      location.assign(link);
+    };
+
+    /* até 20 consultas ou 45 s, o que vier primeiro. Toda recusa tem o mesmo texto: o site não diz a ninguém
+       se um número já é assinante (quem assina fica sabendo na conversa, onde o número é dele de fato). */
+    var consulta = function (id, segredo, n, inicio) {
+      if (n > CONSULTAS || Date.now() - inicio > PRAZO_TOTAL) { falha(TXT.whatsapp); return; }
+      dorme(n === 1 ? 1500 : 2000).then(function () {
+        return chama('consulta', { id: id, segredo: segredo }, PRAZO_CONSULTA);
+      }).then(function (r) {
+        var c = r.corpo;
+        if (r.status === 200 && c.ok === true) {
+          if (c.status === 'pronto') { if (linkBom(c.link)) abre(c.link); else falha(TXT.whatsapp); return; }
+          if (c.status === 'recusado' || c.status === 'expirado') { falha(TXT.whatsapp); return; }
+        }
+        consulta(id, segredo, n + 1, inicio);
+      }).catch(function () { falha(TXT.whatsapp); });
+    };
+
+    var porStatus = function (r) {
+      if (r.status === 429) return TXT.limite;
+      if (r.status === 400 || r.status === 403 || r.status === 413 || r.status === 415) return TXT.outro;
+      return TXT.whatsapp;
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (ocupado) return;
+      var numero = digitos(campo.value);
+      if (!RE_NUMERO.test(numero)) {
+        campo.setAttribute('aria-invalid', 'true');
+        diz(TXT.numero, true);
+        campo.focus();
+        return;
+      }
+      campo.removeAttribute('aria-invalid');
+      if (!aceite.checked) { diz(TXT.aceite, true); aceite.focus(); return; }
+      var meio = meioMarcado();
+      ocupa();
+      destacaWhats(false);
+      diz(TXT.aguarde + formata(numero) + TXT.aguardeFim, false);   /* a pessoa confere o número antes de pagar */
+      garanteBilhete().then(function (st) {
+        if (!bilhete) { falha(porStatus({ status: st })); return null; }
+        return dorme(ESPERA_MINIMA - (Date.now() - bilheteEm)).then(function () {
+          var b = bilhete;
+          bilhete = null;   /* cada bilhete vale um envio só */
+          return chama('pedido', { numero: numero, meio: meio, aceite: true, termos: TERMOS, bilhete: b, website: isca.value });
+        });
+      }).then(function (r) {
+        if (!r) return;
+        var c = r.corpo;
+        if (r.status === 200 && c.ok === true && typeof c.id === 'string' && RE_ID.test(c.id) && typeof c.segredo === 'string' && RE_SEGREDO.test(c.segredo)) {
+          consulta(c.id, c.segredo, 1, Date.now());
+          return;
+        }
+        if (r.status === 400 && c.campo === 'numero') {
+          falha(TXT.numero);
+          destacaWhats(false);
+          campo.setAttribute('aria-invalid', 'true');
+          campo.focus();
+          return;
+        }
+        falha(porStatus(r));
+      }).catch(function () { falha(TXT.whatsapp); });
+    });
+
+    /* o bilhete é pedido no primeiro foco ou toque; o relógio do servidor mede o tempo de preenchimento */
+    var aquecido = false;
+    var aquece = function () { if (!aquecido) { aquecido = true; pedeBilhete(); } };
+    form.addEventListener('focusin', aquece);
+    form.addEventListener('pointerdown', aquece);
+    form.addEventListener('touchstart', aquece, { passive: true });
+
+    campo.addEventListener('input', function () {
+      if (campo.hasAttribute('aria-invalid')) { campo.removeAttribute('aria-invalid'); if (!ocupado) diz('', false); }
+    });
+    campo.addEventListener('paste', function (e) {
+      var area = e.clipboardData || window.clipboardData;
+      var colado = area ? area.getData('text') : '';
+      if (!colado) return;
+      e.preventDefault();
+      var d = digitos(colado);
+      /* número completo entra limpo; qualquer outra coisa entra como veio, para a conferência acusar (cortar aqui
+         poderia transformar o que foi colado no número de outra pessoa) */
+      campo.value = d.length === 11 ? d : String(colado).replace(/[^0-9+() -]/g, '').slice(0, 22);
+    });
+    campo.addEventListener('blur', function () {
+      var d = digitos(campo.value);
+      if (RE_NUMERO.test(d)) campo.value = formata(d);
+    });
+    aceite.addEventListener('change', function () {
+      if (aceite.checked && !ocupado && msg.textContent === TXT.aceite) diz('', false);
+    });
+    $$('input[name=meio]', form).forEach(function (r) { r.addEventListener('change', mostraResumo); });
+
+    /* voltou do Mercado Pago pelo botão voltar: o formulário fica pronto de novo */
+    window.addEventListener('pageshow', function (e) {
+      mostraResumo();
+      if (e.persisted) { libera(); diz('', false); destacaWhats(false); }
+    });
+
+    mostraResumo();
+    destacaWhats(false);
+    form.hidden = false;
+  })();
 })();

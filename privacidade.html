@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://hadbqjgfqfokutltiqra.supabase.co/functions/v1/zeca-site/; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidade | Zeca, agrônomo virtual no WhatsApp</title>
 <meta name="description" content="Política de Privacidade do Zeca: quais dados são tratados, para quê, com quem são compartilhados, por quanto tempo ficam guardados e como pedir a exclusão.">
@@ -20,15 +22,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="g-zeca" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22b455"/><stop offset="1" stop-color="#15803d"/></linearGradient>
     <symbol id="i-zeca" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#g-zeca)"/><path fill="#fff" d="M12.6 22.6c.5-7 2.3-11.8 5.2-11.8 1.1 0 1.5.9 2.2.9s1.1-.9 2.2-.9c2.9 0 4.7 4.8 5.2 11.8-2.3 1-4.8 1.4-7.4 1.4s-5.1-.4-7.4-1.4ZM4.5 21.2c1.2 4.6 7.6 7.5 15.5 7.5s14.3-2.9 15.5-7.5c-3 2.5-8.8 3.9-15.5 3.9S7.5 23.7 4.5 21.2Z"/><path fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" d="M13 20.3c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2"/><circle cx="31.5" cy="31.5" r="2.6" fill="#facc15"/></symbol>
@@ -110,7 +111,7 @@
     <p class="selo">Documento legal</p>
     <h1>Política de Privacidade</h1>
     <p class="lide">Quais dados o Zeca guarda, para que servem, quem recebe, por quanto tempo ficam e como você manda apagar.</p>
-    <p class="texto-meta"><span>Em vigor desde <b>28 de novembro de 2026</b></span><span>Versão <b>1.0</b></span><span>RR Lopes do Nascimento Ltda · CNPJ 36.877.747/0001-70</span></p>
+    <p class="texto-meta"><span>Em vigor desde <b>29 de novembro de 2026</b></span><span>Versão <b>1.1</b></span><span>RR Lopes do Nascimento Ltda · CNPJ 36.877.747/0001-70</span></p>
   </div>
   <nav class="sumario" id="sumario" aria-label="Sumário">
     <h2>Sumário</h2>
@@ -140,6 +141,7 @@
     <li>As mensagens são processadas por provedores de tecnologia, a maioria com servidores fora do Brasil. A lista está no item 5.</li>
     <li>Os seus dados não são vendidos nem usados para propaganda de terceiros.</li>
     <li>O Zeca não recebe número de cartão. O pagamento é feito na página do Mercado Pago.</li>
+    <li>Quem assina pelo site informa só o número do WhatsApp e o meio de pagamento. O site não usa cookie nem armazenamento local.</li>
     <li>Para apagar o cadastro e o histórico, escreva <span class="fala">Zeca, apaga meus dados</span>. O item 8 diz o que é apagado na hora e o que fica.</li>
     <li>Pedidos por escrito: <a href="mailto:digitalpressbr@gmail.com">digitalpressbr@gmail.com</a>.</li>
   </ul>
@@ -162,7 +164,7 @@
 
 <section id="dados">
   <h2><span>02</span>Quais dados o Zeca trata</h2>
-  <p>O Zeca só conhece o que chega pela conversa e o que você informa para a nota fiscal. A lista abaixo descreve o que o sistema guarda hoje.</p>
+  <p>O Zeca só conhece o que chega pela conversa, o que você informa para a nota fiscal e o número que você digita no formulário de assinatura do site. A lista abaixo descreve o que o sistema guarda hoje.</p>
   <div class="fichas">
     <div>
       <h3>Cadastro</h3>
@@ -213,7 +215,13 @@
     </div>
     <div class="larga">
       <h3>Neste site</h3>
-      <p>O site não tem formulário, cadastro, cookie de rastreamento nem ferramenta de estatística de visitas. As letras são carregadas do Google Fonts, e nesse carregamento o Google recebe o endereço IP do seu aparelho. O provedor de hospedagem do site registra o endereço IP e o horário de cada acesso. O botão de conversa abre o WhatsApp, que tem política de privacidade própria.</p>
+      <p>O site não usa cookie nem armazenamento local, não tem cadastro com senha nem ferramenta de estatística de visitas. As letras e as imagens ficam no próprio site, e a página é exibida sem chamar serviço de terceiros. O provedor de hospedagem do site registra o endereço IP e o horário de cada acesso. O botão de conversa abre o WhatsApp, que tem política de privacidade própria.</p>
+    </div>
+    <div class="larga">
+      <h3>Formulário de assinatura do site</h3>
+      <p>O formulário coleta só o número do WhatsApp, o meio de pagamento escolhido (cartão ou Pix) e o registro do aceite dos Termos de Uso e desta política, com a versão aceita.</p>
+      <p>O pedido fica guardado no Supabase, junto com um código irreversível derivado do endereço IP, usado para limitar abuso. O endereço IP não é gravado. O pedido é apagado automaticamente em até 48 horas.</p>
+      <p>O link de pagamento é sempre gerado no servidor da empresa, que abre a ficha de assinatura do número informado e pede o link ao Mercado Pago. O registro do aceite (versão, meio de pagamento e data do pedido) fica nessa ficha.</p>
     </div>
   </div>
   <p>O Zeca não pede e não precisa de dado sobre saúde, religião, opinião política, origem racial, biometria ou vida sexual. Não envie esse tipo de informação.</p>
@@ -233,7 +241,7 @@
     <div>
       <h3>Cobrar o plano</h3>
       <dl>
-        <dt>Dados</dt><dd>Número do WhatsApp, situação da assinatura e dos pagamentos.</dd>
+        <dt>Dados</dt><dd>Número do WhatsApp, da conversa ou informado no site, meio de pagamento escolhido, registro do aceite, situação da assinatura e dos pagamentos.</dd>
         <dt>Para quê</dt><dd>Gerar o link de pagamento, liberar o acesso, lembrar o vencimento do Pix e cancelar quando você pede.</dd>
         <dt>Base legal</dt><dd>Execução de contrato (art. 7º, V).</dd>
       </dl>
@@ -249,7 +257,7 @@
     <div>
       <h3>Manter o serviço seguro e funcionando</h3>
       <dl>
-        <dt>Dados</dt><dd>Registro de atendimento, registros de segurança e medição de uso.</dd>
+        <dt>Dados</dt><dd>Registro de atendimento, registros de segurança, medição de uso e, nos pedidos feitos pelo site, o código derivado do endereço IP.</dd>
         <dt>Para quê</dt><dd>Corrigir erros, acompanhar a qualidade das respostas, medir custo, impedir fraude, uso abusivo e repetição do teste grátis.</dd>
         <dt>Base legal</dt><dd>Legítimo interesse do controlador (art. 7º, IX).</dd>
       </dl>
@@ -308,10 +316,11 @@
       <h3>Supabase</h3>
       <p>Serviço de nuvem que recebe todas as mensagens vindas do WhatsApp e guarda na fila o número, o nome do perfil, o texto e o identificador da mídia, para entregar ao servidor do Zeca.</p>
       <p>Quando o servidor principal fica fora do ar, a resposta é gerada nessa nuvem, com os mesmos provedores de inteligência artificial, e o áudio é transcrito por lá. Também guarda por pouco tempo arquivos em trânsito.</p>
+      <p>Guarda ainda, por até 48 horas, os pedidos de assinatura feitos pelo site: número do WhatsApp, meio de pagamento, versão dos termos aceita e o código derivado do endereço IP.</p>
     </div>
     <div>
       <h3>Mercado Pago</h3>
-      <p>Processa o Pix e o cartão. Recebe do Zeca o valor e uma referência com o seu número de WhatsApp. Os dados de pagamento são digitados por você na página do Mercado Pago, que os trata conforme a política dele.</p>
+      <p>Processa o Pix e o cartão. Recebe do Zeca o valor e uma referência com o seu número de WhatsApp, tanto na assinatura pela conversa quanto na feita pelo site. Os dados de pagamento são digitados por você na página do Mercado Pago, que os trata conforme a política dele.</p>
     </div>
     <div>
       <h3>Emissor Nacional da NFS-e</h3>
@@ -351,6 +360,10 @@
     <div>
       <h3>Fila da nuvem</h3>
       <p>As mensagens recebidas ficam na fila do Supabase e hoje não têm exclusão automática por tempo. Para apagar, peça por e-mail (item 8).</p>
+    </div>
+    <div>
+      <h3>Pedido de assinatura pelo site</h3>
+      <p>Apagado automaticamente em até 48 horas. A ficha de assinatura aberta a partir dele segue os prazos do cadastro e dos registros de pagamento.</p>
     </div>
     <div>
       <h3>Contexto da conversa</h3>
@@ -419,6 +432,8 @@
     <li>O servidor principal do Zeca fica na rede da própria empresa, e o acesso aos registros é limitado à equipe dela. A fila de mensagens e o atendimento de reserva rodam na nuvem (item 5).</li>
     <li>A comunicação com o WhatsApp, com os provedores e com o Mercado Pago é feita por conexão cifrada (HTTPS).</li>
     <li>O Zeca não recebe dado de cartão.</li>
+    <li>O link de pagamento é sempre gerado no servidor da empresa. O site não mostra chave Pix nem código de pagamento, e o pagamento é feito só na página do Mercado Pago.</li>
+    <li>O formulário de assinatura do site tem limite de pedidos, e esse controle usa código no lugar do endereço IP.</li>
     <li>A medição de uso e o controle do teste grátis usam código no lugar do número de telefone.</li>
     <li>O Zeca tem trava para não pesquisar nem expor dados pessoais de terceiros.</li>
   </ul>
@@ -433,6 +448,7 @@
 <section id="terceiros">
   <h2><span>11</span>Dados de outras pessoas</h2>
   <p>Não envie CPF, documento, endereço ou qualquer dado pessoal de terceiro. O Zeca não faz pesquisa sobre pessoas.</p>
+  <p>No formulário de assinatura do site, informe só o seu número de WhatsApp, ou o de quem autorizou você a contratar.</p>
   <p>A exceção é a matrícula do imóvel mandada para leitura, que traz os dados dos proprietários. Ela vai à inteligência artificial só para a leitura que você pediu, o resumo sai sem CPF, e os prazos de guarda estão no item 7.</p>
   <p>A ficha do imóvel usa bases públicas e não mostra nome de proprietário, CPF nem matrícula. Das áreas financiadas saem só o ano, a finalidade e a área.</p>
 </section>
@@ -440,7 +456,7 @@
 <section id="marco-civil">
   <h2><span>12</span>Marco Civil da Internet</h2>
   <p>O Marco Civil (Lei 12.965/2014, art. 7º) garante a você informação clara sobre a coleta, o uso, a guarda e a proteção dos seus dados, a proibição de entrega a terceiros fora das hipóteses desta política e da lei, e a exclusão dos dados ao fim da relação, a seu pedido, ressalvada a guarda obrigatória. Esta política e o item 8 atendem a esses pontos.</p>
-  <p>O Zeca não recebe o endereço IP de quem conversa pelo WhatsApp. Os registros de acesso a este site ficam com o provedor de hospedagem.</p>
+  <p>O Zeca não recebe o endereço IP de quem conversa pelo WhatsApp. No formulário de assinatura do site, o endereço IP serve só para gerar o código que limita abuso e não é gravado pelo Zeca. Os registros de acesso a este site ficam com o provedor de hospedagem.</p>
 </section>
 
 <section id="alteracoes">

@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://hadbqjgfqfokutltiqra.supabase.co/functions/v1/zeca-site/; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Termos de Uso | Zeca, agrônomo virtual no WhatsApp</title>
 <meta name="description" content="Termos de Uso do Zeca: quem presta o serviço, teste grátis de 15 dias, plano de R$ 99 por mês, renovação, desistência em 7 dias, cancelamento e limites do serviço.">
@@ -20,15 +22,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="g-zeca" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22b455"/><stop offset="1" stop-color="#15803d"/></linearGradient>
     <symbol id="i-zeca" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#g-zeca)"/><path fill="#fff" d="M12.6 22.6c.5-7 2.3-11.8 5.2-11.8 1.1 0 1.5.9 2.2.9s1.1-.9 2.2-.9c2.9 0 4.7 4.8 5.2 11.8-2.3 1-4.8 1.4-7.4 1.4s-5.1-.4-7.4-1.4ZM4.5 21.2c1.2 4.6 7.6 7.5 15.5 7.5s14.3-2.9 15.5-7.5c-3 2.5-8.8 3.9-15.5 3.9S7.5 23.7 4.5 21.2Z"/><path fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" d="M13 20.3c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2"/><circle cx="31.5" cy="31.5" r="2.6" fill="#facc15"/></symbol>
@@ -110,7 +111,7 @@
     <p class="selo">Documento legal</p>
     <h1>Termos de Uso</h1>
     <p class="lide">As regras do serviço, escritas para ler no celular: o que é o Zeca, quanto custa, como pagar, como desistir e como cancelar.</p>
-    <p class="texto-meta"><span>Em vigor desde <b>28 de novembro de 2026</b></span><span>Versão <b>1.0</b></span><span>RR Lopes do Nascimento Ltda · CNPJ 36.877.747/0001-70</span></p>
+    <p class="texto-meta"><span>Em vigor desde <b>29 de novembro de 2026</b></span><span>Versão <b>1.1</b></span><span>RR Lopes do Nascimento Ltda · CNPJ 36.877.747/0001-70</span></p>
   </div>
   <nav class="sumario" id="sumario" aria-label="Sumário">
     <h2>Sumário</h2>
@@ -144,6 +145,7 @@
     <li><b>Teste.</b> 15 dias grátis, sem cartão. No fim do teste nada é cobrado.</li>
     <li><b>Preço.</b> R$&nbsp;99,00 por mês. É o preço total: não há taxa de adesão, de cancelamento nem cobrança por consulta.</li>
     <li><b>Pagamento.</b> Pix, que libera 30 dias e não renova sozinho, ou cartão de crédito, que renova todo mês até você cancelar. Os dois pelo Mercado Pago.</li>
+    <li><b>Como assinar.</b> Pelo site, informando o número do seu WhatsApp, ou pelo link que o Zeca manda na conversa. O acesso vale para o número informado.</li>
     <li><b>Desistência.</b> Você tem 7 dias para desistir e receber o valor inteiro de volta. No cartão, o prazo conta da primeira cobrança da assinatura. No Pix, de cada pagamento.</li>
     <li><b>Cancelamento.</b> A qualquer momento, sem multa, pela conversa com o Zeca ou pelo Mercado Pago.</li>
   </ul>
@@ -204,7 +206,7 @@
 <section id="quem-pode-usar">
   <h2><span>04</span>Quem pode usar</h2>
   <p>O Zeca é para maiores de 18 anos.</p>
-  <p>Estes termos e a <a href="privacidade.html">Política de Privacidade</a> ficam publicados neste site. Leia os dois antes de pagar: ao pagar o plano, você concorda com eles.</p>
+  <p>Estes termos e a <a href="privacidade.html">Política de Privacidade</a> ficam publicados neste site. Leia os dois antes de pagar: ao pagar o plano, você concorda com eles. Na assinatura pelo site, o aceite é marcado no formulário antes de ir para o pagamento e fica registrado com a versão destes termos.</p>
   <p>O acesso é pelo seu número de WhatsApp e vale para esse número. O uso do WhatsApp segue também os termos do próprio aplicativo.</p>
 </section>
 
@@ -221,7 +223,12 @@
 <section id="preco">
   <h2><span>06</span>Plano, preço e pagamento</h2>
   <p>Há um plano só: <b>R$&nbsp;99,00 por mês</b>, com todas as funções liberadas. Esse é o preço total. Não há taxa de adesão, taxa de cancelamento, cobrança por consulta, crédito, saldo ou recarga.</p>
-  <p>O pagamento é feito pelo Mercado Pago, por um link que o Zeca manda na conversa. Antes do link ele pede os dados da nota fiscal (item 7). O acesso é liberado quando o Mercado Pago confirma o pagamento, e o Zeca avisa na conversa até que dia o acesso vale.</p>
+  <p>O pagamento é feito pelo Mercado Pago, por um link gerado para o seu número de WhatsApp. Há dois caminhos para chegar ao link:</p>
+  <ul>
+    <li><b>pelo site:</b> no bloco do plano, você informa o número do WhatsApp com DDD, escolhe cartão ou Pix, marca o aceite destes termos e da Política de Privacidade e é levado à página do Mercado Pago;</li>
+    <li><b>pela conversa:</b> você pede e o Zeca manda o link. Antes do link ele pede os dados da nota fiscal (item 7).</li>
+  </ul>
+  <p>O acesso é liberado para o número informado quando o Mercado Pago confirma o pagamento, e o Zeca avisa na conversa até que dia o acesso vale.</p>
   <div class="fichas">
     <div>
       <h3>Pix</h3>
@@ -237,11 +244,15 @@
     </div>
   </div>
   <p>Os dados do cartão são digitados na página do Mercado Pago. O Zeca não recebe nem guarda número de cartão.</p>
+  <h3>Número informado no site</h3>
+  <p>Quem informa um número no site declara que o número é seu ou que tem autorização do dono dele para contratar. O acesso vale para esse número: confira antes de pagar.</p>
+  <p>Número digitado errado se resolve pelos canais de atendimento (item 14) e pela desistência em 7 dias (item 9).</p>
+  <p>O site não mostra chave Pix nem código de pagamento. O pagamento é feito só na página do Mercado Pago. Se o site não conseguir gerar o link, a assinatura é concluída pela conversa com o Zeca.</p>
 </section>
 
 <section id="nota-fiscal">
   <h2><span>07</span>Nota fiscal</h2>
-  <p>A cada pagamento aprovado é emitida uma nota fiscal de serviço eletrônica (NFS-e) em nome de quem contratou. Para emitir, o Zeca pede nome completo ou razão social, CPF ou CNPJ e e-mail antes de mandar o link de pagamento, e mostra esses dados para você confirmar ou corrigir. A nota chega no e-mail informado e na conversa.</p>
+  <p>A cada pagamento aprovado é emitida uma nota fiscal de serviço eletrônica (NFS-e) em nome de quem contratou. Para emitir, o Zeca pede nome completo ou razão social, CPF ou CNPJ e e-mail, e mostra esses dados para você confirmar ou corrigir. Na contratação pela conversa, isso é feito antes do link de pagamento. Na contratação pelo site, o Zeca pede esses dados na conversa, depois do pagamento. A nota chega no e-mail informado e na conversa.</p>
 </section>
 
 <section id="renovacao">
@@ -272,6 +283,7 @@
     <li>ou mande um e-mail para <a href="mailto:digitalpressbr@gmail.com">digitalpressbr@gmail.com</a> com o número do WhatsApp usado na contratação.</li>
   </ul>
   <p>A devolução é do valor integral e é feita de imediato, pelo Mercado Pago, no mesmo meio usado no pagamento. No cartão, o estorno é pedido à administradora, e a data em que ele aparece na fatura depende dela. Com a desistência, a assinatura é cancelada e o acesso é encerrado.</p>
+  <p>Quem assinou pelo site e informou o número errado pode desistir do mesmo jeito, dentro dos 7 dias. No pedido, informe o número que foi digitado.</p>
   <h3>Cancelamento depois dos 7 dias</h3>
   <p>Você cancela quando quiser, sem multa e sem fidelidade.</p>
   <ul>
@@ -294,12 +306,14 @@
   <p>O plano é de uso liberado para uma pessoa conversando pelo próprio WhatsApp. Não há limite de perguntas no uso comum. Para proteger o serviço, o volume de uso é acompanhado, e o acesso pode ser suspenso ou encerrado nestes casos:</p>
   <ul>
     <li>uso automatizado, por robô, script ou integração com outro sistema;</li>
+    <li>pedidos em série ou feitos por robô no formulário de assinatura do site;</li>
     <li>revenda do acesso ou das respostas, ou uso de um número para atender terceiros em escala;</li>
     <li>volume incompatível com o uso de uma pessoa, como centenas de consultas em um mesmo dia;</li>
     <li>tentativa de burlar o teste grátis, o pagamento ou as travas de segurança;</li>
     <li>pedido de conteúdo ilegal, ofensa, ameaça ou busca de dados pessoais de outra pessoa;</li>
     <li>fraude no pagamento.</li>
   </ul>
+  <p>O formulário de assinatura do site tem limite de pedidos. Quem passa do limite é levado a concluir a assinatura pelo WhatsApp.</p>
   <p>A suspensão é decidida por uma pessoa da equipe, não pelo programa. Com o acesso suspenso, o Zeca informa isso na conversa quando você escreve. Você pode se explicar e pedir a revisão pelos canais do item 14.</p>
   <p>Se o acesso for encerrado antes do fim de um período pago, o valor dos dias não usados é devolvido, salvo em caso de fraude.</p>
   <p>O Zeca recusa pedidos ilegais ou antiéticos. A mensagem recusada fica registrada e pode ser lida pela equipe, como explica a <a href="privacidade.html#quem-ve">Política de Privacidade</a>.</p>

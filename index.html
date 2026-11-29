@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://hadbqjgfqfokutltiqra.supabase.co/functions/v1/zeca-site/; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeca no WhatsApp | Embargo, CAR e crédito rural no mapa</title>
 <meta name="description" content="Embargo ou CAR suspenso podem travar o crédito rural. Mande a localização no WhatsApp e receba o mapa do imóvel. 15 dias grátis, depois R$ 99 por mês.">
@@ -24,23 +26,21 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zeca","applicationCategory":"BusinessApplication","operatingSystem":"WhatsApp","description":"Agrônomo virtual que atende o produtor rural pelo WhatsApp: ficha do imóvel com mapa, CAR, SIGEF, apontamentos ambientais e glebas de crédito rural, previsão do tempo, cotação, bula, diagnóstico por foto e análise de solo.","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"99.00","priceCurrency":"BRL","description":"Plano único mensal, uso liberado, com 15 dias grátis para testar."}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é o Zeca?", "acceptedAnswer": {"@type": "Answer", "text": "É um agrônomo virtual, feito com inteligência artificial, que atende pelo WhatsApp. Não é uma pessoa digitando."}}, {"@type": "Question", "name": "Preciso instalar alguma coisa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O Zeca é uma conversa no WhatsApp que você já usa. Não tem aplicativo, cadastro em site nem senha."}}, {"@type": "Question", "name": "Como funcionam os 15 dias grátis?", "acceptedAnswer": {"@type": "Answer", "text": "O teste começa na primeira mensagem, dura 15 dias e não pede cartão. Vale uma vez por número."}}, {"@type": "Question", "name": "O que acontece quando o teste acaba?", "acceptedAnswer": {"@type": "Answer", "text": "Nada é cobrado. O Zeca para de atender as consultas e oferece o link de pagamento. Como o teste não pede cartão, não existe cobrança automática: você só paga se quiser continuar."}}, {"@type": "Question", "name": "Como eu pago?", "acceptedAnswer": {"@type": "Answer", "text": "Por Pix ou cartão de crédito. O link de pagamento do Mercado Pago chega na própria conversa. O preço é R$ 99,00 por mês, sem taxa de adesão. O Pix libera 30 dias e não renova sozinho. Perto do vencimento o Zeca manda um lembrete com link novo. Se o lembrete não chegar, peça o link na conversa. O cartão é uma assinatura mensal."}}, {"@type": "Question", "name": "O cartão renova sozinho? Como desligo?", "acceptedAnswer": {"@type": "Answer", "text": "Renova. No cartão de crédito, a primeira mensalidade é cobrada na hora e as seguintes todo mês, no mesmo dia, até você cancelar. Para desligar, mande a mensagem cancelar assinatura para o Zeca e toque em confirmar. Também dá para cancelar no aplicativo do Mercado Pago, em Assinaturas. No Pix não há renovação automática."}}, {"@type": "Question", "name": "Paguei e me arrependi. Posso desistir?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Você tem 7 dias para desistir e receber o valor inteiro de volta, sem explicar o motivo (Código de Defesa do Consumidor, art. 49). No cartão, o prazo conta da primeira cobrança da assinatura. No Pix, de cada pagamento. Peça na conversa com o Zeca ou pelo e-mail digitalpressbr@gmail.com. A devolução sai pelo Mercado Pago, no mesmo meio do pagamento."}}, {"@type": "Question", "name": "Recebo nota fiscal?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A nota sai a cada pagamento e chega no seu e-mail. Para emitir, o Zeca pede nome completo, CPF ou CNPJ e e-mail antes de mandar o link."}}, {"@type": "Question", "name": "Tem fidelidade? Como cancelo?", "acceptedAnswer": {"@type": "Answer", "text": "Não tem fidelidade nem multa. Você cancela quando quiser. Quem paga no cartão: mande a mensagem cancelar assinatura para o Zeca e toque em confirmar. Também dá para cancelar no aplicativo do Mercado Pago, em Assinaturas. Você continua usando até o fim do mês já pago e não vem outra cobrança. Quem paga no Pix: não precisa cancelar. O Pix vale 30 dias e não renova sozinho: é só não pagar o próximo."}}, {"@type": "Question", "name": "Tem limite de perguntas?", "acceptedAnswer": {"@type": "Answer", "text": "Não no uso comum. O plano é de uso liberado, sem crédito, saldo ou recarga. O que os Termos de Uso não permitem é uso automatizado, por robô, ou revenda do acesso."}}, {"@type": "Question", "name": "A ficha do imóvel mostra o dono?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A ficha não traz nome de proprietário, CPF nem matrícula. Das glebas financiadas saem só ano, finalidade e área."}}, {"@type": "Question", "name": "De onde vêm os dados?", "acceptedAnswer": {"@type": "Answer", "text": "De bases públicas e de fontes de mercado. Imóvel: SICAR, SIGEF/INCRA, IBAMA, INPE (PRODES e DETER), MapBiomas Alerta, FUNAI e Banco Central (SICOR). Clima: INMET, CPTEC e Open-Meteo. Lavoura: MAPA (AGROFIT e ZARC) e Conab. Cotação: indicadores de mercado, citados pelo nome em cada resposta. Toda resposta traz a fonte e a data da consulta. Se uma base estiver fora do ar, o Zeca avisa e manda o restante."}}, {"@type": "Question", "name": "O Zeca substitui o agrônomo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A recomendação é para consulta. Receituário agronômico, laudo, ART e projeto são de engenheiro agrônomo habilitado."}}, {"@type": "Question", "name": "Funciona na minha região?", "acceptedAnswer": {"@type": "Answer", "text": "As consultas de imóvel, clima, ZARC e bula valem para o Brasil todo. As glebas de crédito rural podem demorar na primeira consulta de um estado. A especialidade é lavoura e pecuária do Centro-Oeste (soja, milho, sorgo, pasto e gado) e parte das cotações de praça é de Goiás."}}, {"@type": "Question", "name": "O que acontece com os meus dados?", "acceptedAnswer": {"@type": "Answer", "text": "São usados para responder a você e manter o serviço, e não são vendidos. As mensagens passam por provedores de tecnologia, parte deles fora do Brasil. Para apagar cadastro e histórico, escreva: Zeca, apaga meus dados. A Política de Privacidade diz o que é guardado, por quanto tempo e o que esse comando apaga."}}, {"@type": "Question", "name": "Qual empresa está por trás do Zeca?", "acceptedAnswer": {"@type": "Answer", "text": "O serviço é prestado por RR Lopes do Nascimento Ltda, CNPJ 36.877.747/0001-70, com sede na Rua Duque de Caxias, nº 175, Centro, Bom Jesus de Goiás/GO. É ela que emite a nota fiscal. O atendimento é pelo WhatsApp +55 64 8130-8444 e pelo e-mail digitalpressbr@gmail.com."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é o Zeca?", "acceptedAnswer": {"@type": "Answer", "text": "É um agrônomo virtual, feito com inteligência artificial, que atende pelo WhatsApp. Não é uma pessoa digitando."}}, {"@type": "Question", "name": "Preciso instalar alguma coisa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O Zeca é uma conversa no WhatsApp que você já usa. Não tem aplicativo nem senha. Para assinar pelo site basta informar o número do seu WhatsApp."}}, {"@type": "Question", "name": "Como funcionam os 15 dias grátis?", "acceptedAnswer": {"@type": "Answer", "text": "O teste começa na primeira mensagem, dura 15 dias e não pede cartão. Vale uma vez por número."}}, {"@type": "Question", "name": "O que acontece quando o teste acaba?", "acceptedAnswer": {"@type": "Answer", "text": "Nada é cobrado. O Zeca para de atender as consultas e oferece o link de pagamento. Como o teste não pede cartão, não existe cobrança automática: você só paga se quiser continuar."}}, {"@type": "Question", "name": "Como eu pago?", "acceptedAnswer": {"@type": "Answer", "text": "Por cartão de crédito ou Pix, sempre pelo Mercado Pago. Você assina aqui no site, informando o número do seu WhatsApp no bloco do plano, ou pede o link de pagamento na conversa com o Zeca. No cartão são R$ 99,00 todo mês, até você cancelar. No Pix são R$ 99,00 por 30 dias, sem renovação automática. Não há taxa de adesão. Perto do vencimento do Pix o Zeca manda um lembrete com link novo. Se o lembrete não chegar, peça o link na conversa."}}, {"@type": "Question", "name": "O cartão renova sozinho? Como desligo?", "acceptedAnswer": {"@type": "Answer", "text": "Renova. No cartão de crédito, a primeira mensalidade é cobrada na hora e as seguintes todo mês, no mesmo dia, até você cancelar. Para desligar, mande a mensagem cancelar assinatura para o Zeca e toque em confirmar. Também dá para cancelar no aplicativo do Mercado Pago, em Assinaturas. No Pix não há renovação automática."}}, {"@type": "Question", "name": "Paguei e me arrependi. Posso desistir?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Você tem 7 dias para desistir e receber o valor inteiro de volta, sem explicar o motivo (Código de Defesa do Consumidor, art. 49). No cartão, o prazo conta da primeira cobrança da assinatura. No Pix, de cada pagamento. Peça na conversa com o Zeca ou pelo e-mail digitalpressbr@gmail.com. A devolução sai pelo Mercado Pago, no mesmo meio do pagamento."}}, {"@type": "Question", "name": "Recebo nota fiscal?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A nota sai a cada pagamento e chega no seu e-mail. Para emitir, o Zeca pede nome completo, CPF ou CNPJ e e-mail. Quem pede o link na conversa informa esses dados antes do link. Quem assina pelo site informa na conversa, depois do pagamento."}}, {"@type": "Question", "name": "Tem fidelidade? Como cancelo?", "acceptedAnswer": {"@type": "Answer", "text": "Não tem fidelidade nem multa. Você cancela quando quiser. Quem paga no cartão: mande a mensagem cancelar assinatura para o Zeca e toque em confirmar. Também dá para cancelar no aplicativo do Mercado Pago, em Assinaturas. Você continua usando até o fim do mês já pago e não vem outra cobrança. Quem paga no Pix: não precisa cancelar. O Pix vale 30 dias e não renova sozinho: é só não pagar o próximo."}}, {"@type": "Question", "name": "Tem limite de perguntas?", "acceptedAnswer": {"@type": "Answer", "text": "Não no uso comum. O plano é de uso liberado, sem crédito, saldo ou recarga. O que os Termos de Uso não permitem é uso automatizado, por robô, ou revenda do acesso."}}, {"@type": "Question", "name": "A ficha do imóvel mostra o dono?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A ficha não traz nome de proprietário, CPF nem matrícula. Das glebas financiadas saem só ano, finalidade e área."}}, {"@type": "Question", "name": "De onde vêm os dados?", "acceptedAnswer": {"@type": "Answer", "text": "De bases públicas e de fontes de mercado. Imóvel: SICAR, SIGEF/INCRA, IBAMA, INPE (PRODES e DETER), MapBiomas Alerta, FUNAI e Banco Central (SICOR). Clima: INMET, CPTEC e Open-Meteo. Lavoura: MAPA (AGROFIT e ZARC) e Conab. Cotação: indicadores de mercado, citados pelo nome em cada resposta. Toda resposta traz a fonte e a data da consulta. Se uma base estiver fora do ar, o Zeca avisa e manda o restante."}}, {"@type": "Question", "name": "O Zeca substitui o agrônomo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A recomendação é para consulta. Receituário agronômico, laudo, ART e projeto são de engenheiro agrônomo habilitado."}}, {"@type": "Question", "name": "Funciona na minha região?", "acceptedAnswer": {"@type": "Answer", "text": "As consultas de imóvel, clima, ZARC e bula valem para o Brasil todo. As glebas de crédito rural podem demorar na primeira consulta de um estado. A especialidade é lavoura e pecuária do Centro-Oeste (soja, milho, sorgo, pasto e gado) e parte das cotações de praça é de Goiás."}}, {"@type": "Question", "name": "O que acontece com os meus dados?", "acceptedAnswer": {"@type": "Answer", "text": "São usados para responder a você e manter o serviço, e não são vendidos. As mensagens passam por provedores de tecnologia, parte deles fora do Brasil. Para apagar cadastro e histórico, escreva: Zeca, apaga meus dados. A Política de Privacidade diz o que é guardado, por quanto tempo e o que esse comando apaga."}}, {"@type": "Question", "name": "Qual empresa está por trás do Zeca?", "acceptedAnswer": {"@type": "Answer", "text": "O serviço é prestado por RR Lopes do Nascimento Ltda, CNPJ 36.877.747/0001-70, com sede na Rua Duque de Caxias, nº 175, Centro, Bom Jesus de Goiás/GO. É ela que emite a nota fiscal. O atendimento é pelo WhatsApp +55 64 8130-8444 e pelo e-mail digitalpressbr@gmail.com."}}]}
 </script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- desenhos reutilizados -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="g-zeca" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22b455"/><stop offset="1" stop-color="#15803d"/></linearGradient>
     <symbol id="i-zeca" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#g-zeca)"/><path fill="#fff" d="M12.6 22.6c.5-7 2.3-11.8 5.2-11.8 1.1 0 1.5.9 2.2.9s1.1-.9 2.2-.9c2.9 0 4.7 4.8 5.2 11.8-2.3 1-4.8 1.4-7.4 1.4s-5.1-.4-7.4-1.4ZM4.5 21.2c1.2 4.6 7.6 7.5 15.5 7.5s14.3-2.9 15.5-7.5c-3 2.5-8.8 3.9-15.5 3.9S7.5 23.7 4.5 21.2Z"/><path fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" d="M13 20.3c2.2.8 4.5 1.2 7 1.2s4.8-.4 7-1.2"/><circle cx="31.5" cy="31.5" r="2.6" fill="#facc15"/></symbol>
@@ -48,7 +48,8 @@
     <path id="p-sigef" pathLength="1" d="M500,388 L640,366 L700,310 L786,330 L817,392 L813,455 L782,492 L747,545 L765,640 L771,738 L772,892 L750,895 L548,919 L524,850 L509,742 L463,640 L472,545 L474,500 L466,440 Z"/>
     <path id="p-gleba1" d="M474,549 L600,561 L746,585 L764,640 L770,736 L510,740 L465,640 Z"/>
     <path id="p-gleba2" d="M512,750 L770,746 L771,889 L750,892 L550,916 L527,850 Z"/>
-    <path id="p-prodes" d="M480,142 L512,114 L520,160 L507,198 L478,180 Z"/>
+    <path id="p-prodes" d="M352,214 L378,209 L398,232 L405,268 L398,312 L383,345 L358,366 L340,350 L324,316 L308,291 L313,262 L336,238 Z"/>
+    <path id="p-prodes-faz" d="M466,218 L492,208 L508,226 L505,255 L488,274 L464,262 L459,238 Z"/>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.93.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></symbol>
     <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
@@ -156,7 +157,7 @@
         </div>
       </div>
 
-      <figure class="hmapa" id="demo-mapa" role="img" aria-label="Demonstração: imagem de satélite de uma área de lavoura com pivôs. O contorno do imóvel do CAR aparece em verde, a parcela do SIGEF em azul, as glebas financiadas em laranja e uma área de desmatamento em vermelho. Um cursor clica em cada área e abre um cartão com os dados. Exemplo fictício.">
+      <figure class="hmapa" id="demo-mapa" role="img" aria-label="Demonstração: imagem de satélite de uma região de lavoura com pivôs e várias áreas demarcadas. Um cursor passa por quatro delas e clica em uma de cada vez: a fazenda do CAR, em verde (Fazenda Exemplo, 637,81 hectares), um imóvel vizinho do CAR, em verde claro (164,37 hectares), a parcela certificada do SIGEF, em azul (390,93 hectares), e uma área de desmatamento do PRODES, em vermelho (ano 2023, 24,86 hectares). A área clicada acende e abre um cartão com os dados. As glebas financiadas aparecem tracejadas em laranja. Exemplo fictício.">
         <div class="hmapa-cena" aria-hidden="true">
           <img src="assets/satelite-800.webp" srcset="assets/satelite-800.webp 800w, assets/satelite-1100.webp 1100w, assets/satelite-1600.webp 1600w" sizes="(min-width: 901px) 623px, calc(100vw - 48px)" width="1600" height="1260" alt="" fetchpriority="high">
           <svg viewBox="0 0 1200 945">
@@ -173,39 +174,61 @@
               <path d="M187 867 333 687h67l60 73 17 185H200Z"/>
               <path d="M787 740l146 13 16 192H787Z"/>
             </g>
-            <use href="#p-car" class="hm-fill f-car"/>
-            <use href="#p-sigef" class="hm-fill f-sigef"/>
             <use href="#p-prodes" class="hm-prodes"/>
+            <use href="#p-prodes-faz" class="hm-prodes"/>
             <use href="#p-car" class="hm-l l-car"/>
             <use href="#p-sigef" class="hm-l l-sigef"/>
             <use href="#p-gleba1" class="hm-l l-gleba"/>
             <use href="#p-gleba2" class="hm-l l-gleba"/>
+            <use href="#p-car" class="hm-fill f-car"/>
+            <path class="hm-fill f-viz" d="M833 460l87-13 113 126 20 147-104 27-162-14-14-106-13-80Z"/>
+            <use href="#p-sigef" class="hm-fill f-sigef"/>
+            <use href="#p-prodes" class="hm-fill f-prodes"/>
           </svg>
         </div>
         <div class="hm-cartao c1" aria-hidden="true">
           <span class="hm-selo s-car">CAR · Ativo</span>
           <b>Fazenda Exemplo</b>
           <dl>
-            <div><dt>Município:</dt><dd>Vale Verde/GO</dd></div>
+            <div class="so-g"><dt>Município:</dt><dd>Vale Verde/GO</dd></div>
             <div><dt>Área:</dt><dd>637,81 ha</dd></div>
-            <div><dt>Módulos fiscais:</dt><dd>21,26</dd></div>
+            <div class="so-g"><dt>Módulos fiscais:</dt><dd>21,26</dd></div>
             <div><dt>Situação:</dt><dd>Ativo</dd></div>
           </dl>
           <p><span><svg><use href="#i-baixar"/></svg>KML</span><span><svg><use href="#i-mapa"/></svg>Mapa</span></p>
         </div>
         <div class="hm-cartao c2" aria-hidden="true">
+          <span class="hm-selo s-viz">CAR · Vizinho</span>
+          <b>Imóvel confrontante</b>
+          <dl>
+            <div><dt>Confronta:</dt><dd>a leste</dd></div>
+            <div><dt>Área:</dt><dd>164,37 ha</dd></div>
+            <div class="so-g"><dt>Situação:</dt><dd>Ativo</dd></div>
+          </dl>
+        </div>
+        <div class="hm-cartao c3" aria-hidden="true">
           <span class="hm-selo s-sigef">SIGEF · Certificada</span>
           <b>Parcela do INCRA</b>
           <dl>
-            <div class="so-g"><dt>Cód. INCRA:</dt><dd>000.000.000.000-0</dd></div>
+            <div class="so-g"><dt>Município:</dt><dd>Vale Verde/GO</dd></div>
             <div><dt>Área:</dt><dd>390,93 ha</dd></div>
-            <div><dt>Certificada:</dt><dd>02/08/2021</dd></div>
-            <div><dt>Situação:</dt><dd>Certificada</dd></div>
+            <div><dt><span class="hm-longo">Certificada:</span><span class="hm-curto">Certif.:</span></dt><dd>02/08/2021</dd></div>
           </dl>
           <p><span><svg><use href="#i-baixar"/></svg>KML</span><span><svg><use href="#i-mapa"/></svg>Mapa</span></p>
         </div>
+        <div class="hm-cartao c4" aria-hidden="true">
+          <span class="hm-selo s-prodes">PRODES · INPE</span>
+          <b>Desmatamento</b>
+          <dl>
+            <div><dt>Ano:</dt><dd>2023</dd></div>
+            <div><dt>Área:</dt><dd>24,86 ha</dd></div>
+            <div class="so-g"><dt>Bioma:</dt><dd>Cerrado</dd></div>
+          </dl>
+        </div>
         <span class="hm-anel a1" aria-hidden="true"></span>
         <span class="hm-anel a2" aria-hidden="true"></span>
+        <span class="hm-anel a3" aria-hidden="true"></span>
+        <span class="hm-anel a4" aria-hidden="true"></span>
         <svg class="hm-cursor" aria-hidden="true"><use href="#i-cursor"/></svg>
         <figcaption>Imagem CBERS-4A (INPE). Imóvel e códigos fictícios.</figcaption>
       </figure>
@@ -536,7 +559,7 @@
           <div class="m ze">
             <p><b>Sábado 05/12</b>: chuva moderada, uns 15 mm, com chance alta.</p>
             <div class="chuva" aria-hidden="true">
-              <span style="--h:18%"><i></i>qui</span><span style="--h:34%"><i></i>sex</span><span class="pico" style="--h:86%"><i></i>sáb</span><span style="--h:30%"><i></i>dom</span><span style="--h:8%"><i></i>seg</span>
+              <span class="h18"><i></i>qui</span><span class="h34"><i></i>sex</span><span class="pico h86"><i></i>sáb</span><span class="h30"><i></i>dom</span><span class="h8"><i></i>seg</span>
             </div>
             <p>🌧️ Domingo 06/12: chuva fraca, uns 4 mm, chance média<br>➡️ Vento até 16 km/h, rajada de 33</p>
             <p>✅ Janela para aplicar: sexta, entre 7 e 9 horas da manhã</p>
@@ -611,10 +634,10 @@
             <div class="solo">
               <b class="solo-t">Leitura da análise</b>
               <dl>
-                <div><dt>pH (CaCl₂)</dt><dd><i style="--v:38%" class="bx"></i>4,7 · baixo</dd></div>
-                <div><dt>Fósforo</dt><dd><i style="--v:52%" class="md"></i>médio</dd></div>
-                <div><dt>Potássio</dt><dd><i style="--v:78%" class="al"></i>adequado</dd></div>
-                <div><dt>Saturação por bases</dt><dd><i style="--v:41%" class="bx"></i>41%</dd></div>
+                <div><dt>pH (CaCl₂)</dt><dd><i class="bx v38"></i>4,7 · baixo</dd></div>
+                <div><dt>Fósforo</dt><dd><i class="md v52"></i>médio</dd></div>
+                <div><dt>Potássio</dt><dd><i class="al v78"></i>adequado</dd></div>
+                <div><dt>Saturação por bases</dt><dd><i class="bx v41"></i>41%</dd></div>
               </dl>
               <p>Calagem e adubação sugeridas para a meta informada.</p>
               <small>Recomendação apenas para consulta. Antes de aplicar qualquer dose, consulte um engenheiro agrônomo de sua confiança.</small>
@@ -712,8 +735,42 @@
           <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Diagnóstico por foto e análise de solo</li>
           <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Imagem de satélite da área</li>
         </ul>
-        <a class="bt bt-verde bt-largo" href="https://wa.me/556481308444?text=Quero%20assinar%20o%20Zeca" target="_blank" rel="noopener">Assinar pelo WhatsApp <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-        <p class="plano-pe">O Zeca manda o link do Mercado Pago na conversa: cartão todo mês ou Pix de 30 dias</p>
+        <form id="assinar-form" class="assina" novalidate hidden>
+          <p class="assina-tit">Assine agora pelo site</p>
+          <div>
+            <label class="assina-rot" for="assinar-numero">Seu WhatsApp com DDD</label>
+            <input class="assina-campo" id="assinar-numero" name="numero" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="22" placeholder="(64) 99999-9999" aria-describedby="assinar-msg" required>
+          </div>
+          <div class="assina-isca" aria-hidden="true">
+            <label for="assinar-website">Não preencha este campo</label>
+            <input type="text" name="website" id="assinar-website" tabindex="-1" autocomplete="off">
+          </div>
+          <fieldset class="assina-meio">
+            <legend class="assina-rot">Forma de pagamento</legend>
+            <div>
+              <label><input type="radio" name="meio" value="cartao" checked><span><b>Cartão de crédito</b><i>R$&nbsp;99,00 todo mês</i></span></label>
+              <label><input type="radio" name="meio" value="pix"><span><b>Pix</b><i>R$&nbsp;99,00 por 30 dias</i></span></label>
+            </div>
+          </fieldset>
+          <div class="assina-resumo">
+            <p>Serviço prestado por RR Lopes do Nascimento Ltda, CNPJ 36.877.747/0001-70, Rua Duque de Caxias, nº 175, Quadra 8-A, Lote 0, Centro, Bom Jesus de Goiás/GO, CEP 75570-000. E-mail: digitalpressbr@gmail.com.</p>
+            <p data-meio="cartao"><b>Cartão de crédito: R$&nbsp;99,00 por mês, sem outra taxa. Renova sozinho todo mês até você cancelar.</b></p>
+            <p data-meio="pix" hidden><b>Pix: R$&nbsp;99,00, sem outra taxa. Libera 30 dias e não renova sozinho.</b></p>
+            <p>Você pode desistir em até 7 dias, com devolução integral.</p>
+            <ul class="assina-limites">
+              <li>A resposta do Zeca apoia a sua decisão. Não substitui agrônomo, receituário nem laudo.</li>
+              <li>Depois dos 7 dias, cancelar não devolve o período já pago.</li>
+              <li>Uso abusivo ou automatizado pode suspender o acesso.</li>
+            </ul>
+            <p>O acesso vale para o número informado. Confira antes de pagar.</p>
+            <p>Os dados da nota fiscal o Zeca pede na conversa, depois do pagamento.</p>
+          </div>
+          <label class="assina-aceite"><input type="checkbox" id="assinar-aceite" name="aceite"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+          <button class="bt bt-verde bt-largo" id="assinar-enviar" type="submit">Ir para o pagamento</button>
+          <p id="assinar-msg" class="assina-msg" role="status" aria-live="polite"></p>
+        </form>
+        <a class="bt bt-verde bt-largo" id="assinar-whats" href="https://wa.me/556481308444?text=Quero%20assinar%20o%20Zeca" target="_blank" rel="noopener">Assinar pelo WhatsApp <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <p class="plano-pe">Pagamento pelo Mercado Pago. O acesso é liberado para o número informado.</p>
       </article>
 
       <article class="plano">
@@ -746,16 +803,16 @@
     <div class="faq">
       <details><summary>O que é o Zeca?</summary><p>É um agrônomo virtual, feito com inteligência artificial, que atende pelo WhatsApp. Não é uma pessoa digitando.</p></details>
       <details><summary>Como funcionam os 15 dias grátis?</summary><p>O teste começa na primeira mensagem, dura 15 dias e não pede cartão. Vale uma vez por número.</p></details>
-      <details><summary>Como eu pago?</summary><p>Por Pix ou cartão de crédito. O link de pagamento do Mercado Pago chega na própria conversa. O preço é R$&nbsp;99,00 por mês, sem taxa de adesão. O Pix libera 30 dias e não renova sozinho. Perto do vencimento o Zeca manda um lembrete com link novo. Se o lembrete não chegar, peça o link na conversa. O cartão é uma assinatura mensal.</p></details>
+      <details><summary>Como eu pago?</summary><p>Por cartão de crédito ou Pix, sempre pelo Mercado Pago. Você assina aqui no site, informando o número do seu WhatsApp no <a href="#plano">bloco do plano</a>, ou pede o link de pagamento na conversa com o Zeca. No cartão são R$&nbsp;99,00 todo mês, até você cancelar. No Pix são R$&nbsp;99,00 por 30 dias, sem renovação automática. Não há taxa de adesão. Perto do vencimento do Pix o Zeca manda um lembrete com link novo. Se o lembrete não chegar, peça o link na conversa.</p></details>
       <details><summary>Tem fidelidade? Como cancelo?</summary><p>Não tem fidelidade nem multa. Você cancela quando quiser.<br><br><b>Quem paga no cartão:</b> mande a mensagem <i>cancelar assinatura</i> para o Zeca e toque em confirmar. Também dá para cancelar no aplicativo do Mercado Pago, em Assinaturas. Você continua usando até o fim do mês já pago e não vem outra cobrança.<br><br><b>Quem paga no Pix:</b> não precisa cancelar. O Pix vale 30 dias e não renova sozinho: é só não pagar o próximo.</p></details>
       <details><summary>A ficha do imóvel mostra o dono?</summary><p>Não. A ficha não traz nome de proprietário, CPF nem matrícula. Das glebas financiadas saem só ano, finalidade e área.</p></details>
       <details><summary>De onde vêm os dados?</summary><p>De bases públicas e de fontes de mercado. Imóvel: SICAR, SIGEF/INCRA, IBAMA, INPE (PRODES e DETER), MapBiomas Alerta, FUNAI e Banco Central (SICOR). Clima: INMET, CPTEC e Open-Meteo. Lavoura: MAPA (AGROFIT e ZARC) e Conab. Cotação: indicadores de mercado, citados pelo nome em cada resposta. Toda resposta traz a fonte e a data da consulta. Se uma base estiver fora do ar, o Zeca avisa e manda o restante.</p></details>
       <div class="faq-mais" id="faq-mais">
-        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Zeca é uma conversa no WhatsApp que você já usa. Não tem aplicativo, cadastro em site nem senha.</p></details>
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Zeca é uma conversa no WhatsApp que você já usa. Não tem aplicativo nem senha. Para assinar pelo site basta informar o número do seu WhatsApp.</p></details>
         <details><summary>O que acontece quando o teste acaba?</summary><p>Nada é cobrado. O Zeca para de atender as consultas e oferece o link de pagamento. Como o teste não pede cartão, não existe cobrança automática: você só paga se quiser continuar.</p></details>
         <details><summary>O cartão renova sozinho? Como desligo?</summary><p>Renova. No cartão de crédito, a primeira mensalidade é cobrada na hora e as seguintes todo mês, no mesmo dia, até você cancelar. Para desligar, mande a mensagem <i>cancelar assinatura</i> para o Zeca e toque em confirmar. Também dá para cancelar no aplicativo do Mercado Pago, em Assinaturas. No Pix não há renovação automática.</p></details>
         <details><summary>Paguei e me arrependi. Posso desistir?</summary><p>Pode. Você tem 7 dias para desistir e receber o valor inteiro de volta, sem explicar o motivo (Código de Defesa do Consumidor, art. 49). No cartão, o prazo conta da primeira cobrança da assinatura. No Pix, de cada pagamento. Peça na conversa com o Zeca ou pelo e-mail <a href="mailto:digitalpressbr@gmail.com">digitalpressbr@gmail.com</a>. A devolução sai pelo Mercado Pago, no mesmo meio do pagamento.</p></details>
-        <details><summary>Recebo nota fiscal?</summary><p>Sim. A nota sai a cada pagamento e chega no seu e-mail. Para emitir, o Zeca pede nome completo, CPF ou CNPJ e e-mail antes de mandar o link.</p></details>
+        <details><summary>Recebo nota fiscal?</summary><p>Sim. A nota sai a cada pagamento e chega no seu e-mail. Para emitir, o Zeca pede nome completo, CPF ou CNPJ e e-mail. Quem pede o link na conversa informa esses dados antes do link. Quem assina pelo site informa na conversa, depois do pagamento.</p></details>
         <details><summary>Tem limite de perguntas?</summary><p>Não no uso comum. O plano é de uso liberado, sem crédito, saldo ou recarga. O que os <a href="termos.html#uso-razoavel">Termos de Uso</a> não permitem é uso automatizado, por robô, ou revenda do acesso.</p></details>
         <details><summary>O Zeca substitui o agrônomo?</summary><p>Não. A recomendação é para consulta. Receituário agronômico, laudo, ART e projeto são de engenheiro agrônomo habilitado.</p></details>
         <details><summary>Funciona na minha região?</summary><p>As consultas de imóvel, clima, ZARC e bula valem para o Brasil todo. As glebas de crédito rural podem demorar na primeira consulta de um estado. A especialidade é lavoura e pecuária do Centro-Oeste (soja, milho, sorgo, pasto e gado) e parte das cotações de praça é de Goiás.</p></details>

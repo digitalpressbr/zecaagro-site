@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Trocar pelo endereço definitivo antes de publicar
 Sitemap: https://zecaagro.com.br/sitemap.xml
