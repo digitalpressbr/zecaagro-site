@@ -195,6 +195,91 @@
     });
   });
 
+  /* topo sólido depois de rolar e barra do celular depois da primeira tela */
+  var topo = $('#topo'), barra = $('#barra-cel');
+  if (topo || barra) {
+    var marcado = false, blocoAssina = $('#assinar');
+    /* a barra some enquanto o bloco de assinatura está na tela: ali o botão que vale é o do pagamento */
+    var assinaNaTela = function () {
+      if (!blocoAssina) return false;
+      var r = blocoAssina.getBoundingClientRect();
+      var alt = window.innerHeight || document.documentElement.clientHeight || 0;
+      return r.bottom > 0 && r.top < alt;
+    };
+    var aoRolar = function () {
+      marcado = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (topo) topo.classList.toggle('solido', y > 40);
+      if (barra) barra.classList.toggle('on', y > 560 && !assinaNaTela());
+    };
+    var pedeRolar = function () {
+      if (marcado) return;
+      marcado = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(aoRolar); else aoRolar();
+    };
+    window.addEventListener('scroll', pedeRolar, { passive: true });
+    window.addEventListener('resize', pedeRolar);
+    aoRolar();
+  }
+
+  /* com o teclado aberto num campo, a barra do celular sai da frente (vale também em navegador sem :has) */
+  if (barra) {
+    var raiz = document.documentElement;
+    var emCampo = function (alvo) {
+      return !!(alvo && alvo.closest && (alvo.closest('#assinar-form') || alvo.id === 'teste-valor'));
+    };
+    document.addEventListener('focusin', function (e) { raiz.classList.toggle('campo-ativo', emCampo(e.target)); });
+    document.addEventListener('focusout', function (e) { if (!emCampo(e.relatedTarget)) raiz.classList.remove('campo-ativo'); });
+  }
+
+  /* "Teste agora": três jeitos de pedir a ficha; o botão é um link do WhatsApp com a mensagem pronta.
+     O número e o começo do endereço são fixos aqui; o que a pessoa digita entra só como texto da mensagem. */
+  var teste = $('#teste');
+  if (teste) (function () {
+    var WHATS = 'https://wa.me/556481308444?text=';
+    var MODOS = {
+      loc: { fixo: true, dica: 'Pelo clipe do WhatsApp', texto: 'Oi Zeca, vou mandar a localização da minha área' },
+      coord: { fixo: false, dica: 'Ex.: -17.79, -50.92 ou UTM', texto: 'Oi Zeca, quero a ficha desta coordenada: ' },
+      car: { fixo: false, dica: 'Ex.: GO-0000000-XXXX…', texto: 'Oi Zeca, quero a ficha deste CAR: ' }
+    };
+    var valor = $('#teste-valor', teste), envia = $('#teste-enviar', teste);
+    var modos = $$('[data-modo]', teste), dicas = $$('[data-dica]', teste);
+    if (!valor || !envia || !modos.length) return;
+    var modo = 'loc';
+    var limpa = function (v) {
+      return String(v || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').replace(/^ | $/g, '').slice(0, 120);
+    };
+    var monta = function () {
+      var m = MODOS[modo], v = limpa(valor.value);
+      envia.href = WHATS + encodeURIComponent(m.fixo ? m.texto : (v ? m.texto + v : 'Oi Zeca'));
+    };
+    var troca = function (novo, foco) {
+      if (!MODOS[novo]) return;
+      modo = novo;
+      var m = MODOS[modo];
+      modos.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-modo') === modo)); });
+      dicas.forEach(function (p) { p.hidden = p.getAttribute('data-dica') !== modo; });
+      valor.value = '';
+      valor.placeholder = m.dica;
+      valor.readOnly = m.fixo;
+      monta();
+      if (foco && !m.fixo) valor.focus();
+    };
+    modos.forEach(function (b) {
+      b.addEventListener('click', function () { troca(b.getAttribute('data-modo'), true); });
+    });
+    valor.addEventListener('input', monta);
+    valor.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); envia.click(); }
+    });
+    /* campo de digitar vazio: o toque volta para o campo em vez de abrir a conversa sem o dado */
+    envia.addEventListener('click', function (e) {
+      monta();
+      if (!MODOS[modo].fixo && !limpa(valor.value)) { e.preventDefault(); valor.focus(); }
+    });
+    troca('loc', false);
+  })();
+
   /* assinatura pelo site: o navegador só pede o link; quem gera é o servidor da empresa.
      Travas: endereço da função e prefixo do Mercado Pago fixos aqui; nada vem de query string,
      hash, postMessage, cookie ou armazenamento local; só textContent; nenhuma chave Pix no site. */
