@@ -217,6 +217,7 @@
       abrindo: 'Abrindo o Mercado Pago...',
       toque: 'Se não abrir, toque aqui',
       whatsapp: 'Não deu para gerar o link por aqui agora. Conclua pelo WhatsApp, é rápido.',
+      liberado: 'Este número já tem acesso liberado ao Zeca, sem cobrança. É só chamar no WhatsApp.',
       limite: 'Muitos pedidos em pouco tempo. Conclua pelo WhatsApp ou tente mais tarde.',
       outro: 'Não deu certo. Atualize a página e tente de novo.'
     };
@@ -348,6 +349,7 @@
         var c = r.corpo;
         if (r.status === 200 && c.ok === true) {
           if (c.status === 'pronto') { if (linkBom(c.link)) abre(c.link); else falha(TXT.whatsapp); return; }
+          if (c.status === 'recusado' && c.codigo === 'liberado') { libera(); diz(TXT.liberado, false); destacaWhats(true); return; }
           if (c.status === 'recusado' || c.status === 'expirado') { falha(TXT.whatsapp); return; }
         }
         consulta(id, segredo, n + 1, inicio);
